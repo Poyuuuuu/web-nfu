@@ -13,3 +13,4 @@
 *.sql
 !/db/schema.sql
 /FUNCTION_AUDIT.md
+!/docs/screenshots/*.png
