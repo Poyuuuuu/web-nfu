@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工廠管理總覽</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260917-3" />
+</head>
+<body data-page="machine-connect">
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Machine</div>
+          <div class="brand-sub">管理中心</div>
+        </div>
+      </div>
+
+      <nav class="nav"><a class="nav-item" href="analytics.html">資料視覺化</a>
+        <a class="nav-item active" href="index.html">總覽</a>
+        <a class="nav-item" href="machine-connect.html">機連網</a>
+        <a class="nav-item" href="production-history.html">工具機設備生產履歷</a>
+        <a class="nav-item" href="precision-tracking.html">加工設備精度履歷雲端追蹤服務</a>
+      <a class="nav-item" href="process-optimization.html">加工製程優化</a>
+      </nav>
+    </aside>
+
+    <main class="main-panel mqtt-panel-main">
+      <div class="mqtt-header">
+        <div class="mqtt-title-wrap">
+          <span class="mqtt-title">機台資料庫儀表板</span>
+        </div>
+        <div class="mqtt-status-row">
+          <span class="mqtt-dot"></span>
+          <span class="mqtt-status-text">未連接</span>
+        </div>
+      </div>
+
+      <section class="mqtt-connect-panel">
+        <div class="mqtt-connect-row">
+          <div class="mqtt-field-group">
+            <label>資料來源</label>
+            <div class="mqtt-address-box">XAMPP / factory_system</div>
+          </div>
+          <div class="mqtt-field-group compact-field">
+            <label>連線方式</label>
+            <span>PHP API / MySQL</span>
+          </div>
+          <div class="mqtt-button-group">
+            <button class="mqtt-btn connect-btn" data-refresh>重新讀取</button>
+            
+          </div>
+        </div>
+      </section>
+
+      <section class="mqtt-metric-row">
+        <div class="mqtt-metric-card">
+          <div class="mqtt-metric-value">0</div>
+          <div class="mqtt-metric-label">機台數</div>
+        </div>
+        <div class="mqtt-metric-card">
+          <div class="mqtt-metric-value">0</div>
+          <div class="mqtt-metric-label">歷史紀錄數</div>
+        </div>
+        <div class="mqtt-metric-card highlight-card">
+          <div class="mqtt-metric-value">—</div>
+          <div class="mqtt-metric-label">最後更新</div>
+        </div>
+      </section>
+
+      <section class="mqtt-machine-panel">
+        <h2>機台狀態監控</h2>
+        <div class="mqtt-machine-empty">
+          <div class="mqtt-empty-icon">◧</div>
+          <div class="mqtt-empty-text">
+            <div class="mqtt-empty-title">等待資料庫回應</div>
+            <div class="mqtt-empty-desc">正在讀取 XAMPP 資料庫。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="machine-table-panel">
+        <div class="table-scroll">
+          <table class="machine-data-table">
+            <thead><tr><th>紀錄 ID</th><th>原始 PK</th><th>原始 ID</th><th>機台</th><th>狀態</th><th>開始時間</th><th>結束時間（原始值）</th><th>間隔（分鐘）</th><th>操作模式</th><th>訊息</th><th>原因</th><th>動作</th></tr></thead>
+            <tbody id="connect-device-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chart-row">
+        <div class="chart-panel">
+          <div class="chart-title">圖表 1</div>
+          <canvas id="machine-chart-1"></canvas>
+          <div class="chart-legend">
+            <span><i class="legend-dot red"></i> 紅色 0%</span>
+            <span><i class="legend-dot yellow"></i> 黃色 0%</span>
+            <span><i class="legend-dot green"></i> 綠色 0%</span>
+            <span><i class="legend-dot blue"></i> 藍色 0%</span>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-title">圖表 2</div>
+          <canvas id="machine-chart-2"></canvas>
+          <div class="chart-legend">
+            <span><i class="legend-dot red"></i> 紅色 0%</span>
+            <span><i class="legend-dot yellow"></i> 黃色 0%</span>
+            <span><i class="legend-dot green"></i> 綠色 0%</span>
+            <span><i class="legend-dot blue"></i> 藍色 0%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="assets/js/management.js?v=20261104"></script><script src="assets/js/app.js?v=20260917-audit2"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

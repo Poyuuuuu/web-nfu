@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加工設備精度履歷雲端追蹤服務</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260917-3" />
+</head>
+<body data-page="precision-tracking">
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Machine</div>
+          <div class="brand-sub">管理中心</div>
+        </div>
+      </div>
+
+      <nav class="nav"><a class="nav-item" href="analytics.html">資料視覺化</a>
+        <a class="nav-item" href="index.html">總覽</a>
+        <a class="nav-item" href="machine-connect.html">機連網</a>
+        <a class="nav-item" href="production-history.html">工具機設備生產履歷</a>
+        <a class="nav-item active" href="precision-tracking.html">加工設備精度履歷雲端追蹤服務</a>
+      <a class="nav-item" href="process-optimization.html">加工製程優化</a>
+      </nav>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">精度追蹤</div>
+          <h1>加工設備精度履歷雲端追蹤服務</h1>
+        </div>
+        <button class="primary-btn" data-refresh>重新讀取</button>
+      </header>
+
+      <section class="precision-page-panel">
+        <div id="precision-selection-screen" class="selection-screen">
+          <div class="selection-card">
+            <div class="selection-brand-row">
+              <div class="selection-logo-box">
+                <div class="selection-alpha">α1</div>
+                <div class="selection-logo-text">Alpha One</div>
+              </div>
+              <div class="selection-title">AlphaOne感測器紀錄</div>
+              
+            </div>
+
+            <div class="selection-table-wrap">
+              <table class="selection-main-table">
+                <thead>
+                  <tr>
+                    <th>機台</th>
+                    <th>感測器序號</th>
+                    <th>動作</th>
+                  </tr>
+                </thead>
+                <tbody id="selection-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="precision-main-screen" style="display:none;">
+          <div class="precision-header-block">
+            <div class="precision-title">AlphaOne感測器量測資料</div>
+            <div class="precision-machine-id"><span id="selected-school-name">選擇機台</span> <span id="selected-sensor-id">-</span></div>
+            <button id="back-to-selection" class="primary-btn small-btn">↩ 回到選擇</button>
+          </div>
+
+          <p id="measurement-summary" role="status"></p><div class="precision-table-wrap">
+            <table class="precision-main-table" id="precision-table">
+              <thead><tr><th>ID</th><th>機台</th><th>控制器</th><th>IP</th><th>CNC 類型</th><th>旋轉軸</th><th>感測器序號</th><th>資料建立時間</th><th>完成時間</th><th>第四軸補正1</th><th>第四軸補正2</th><th>第五軸補正1</th><th>第五軸補正2</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="precision-detail-panel" id="precision-detail-panel" style="display:none;">
+            <div class="precision-detail-header">
+              <div class="precision-detail-title">詳細資料</div>
+              <button class="ghost-btn" id="close-detail-panel">隱藏</button>
+            </div>
+            <div class="precision-detail-grid" id="precision-detail-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="assets/js/management.js?v=20261217-3"></script><script src="assets/js/app.js?v=20261217-3"></script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工具機設備生產履歷</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260917-3" />
+  <link rel="stylesheet" href="assets/css/analytics.css?v=20261217-2" />
+</head>
+<body data-page="production-history">
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Machine</div>
+          <div class="brand-sub">管理中心</div>
+        </div>
+      </div>
+
+      <nav class="nav"><a class="nav-item" href="analytics.html">資料視覺化</a>
+        <a class="nav-item" href="index.html">總覽</a>
+        <a class="nav-item" href="machine-connect.html">機連網</a>
+        <a class="nav-item active" href="production-history.html">工具機設備生產履歷</a>
+        <a class="nav-item" href="precision-tracking.html">加工設備精度履歷雲端追蹤服務</a>
+      <a class="nav-item" href="process-optimization.html">加工製程優化</a>
+      </nav>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">製程履歷</div>
+          <h1>工具機設備生產履歷</h1>
+        </div>
+        <button class="primary-btn" data-refresh>重新讀取</button>
+      </header>
+
+      <section class="viz-section" aria-label="生產履歷圖表">
+        <div class="section-title-row"><h2>生產履歷圖表</h2></div>
+        <p class="muted">依資料庫紀錄統計，每 15 秒更新；新增或修改儲存後同步更新圖表。</p>
+        <article class="viz-card hours-card"><h3>各機號製程工時</h3><p class="chart-subtitle">長條顯示各機號的原始工時小計。計入工時排除已跳過、跳過值不明或工時無效的履歷。沒有可計入的數值時顯示「—」。展開機號可查看製程小計與明細。</p><div id="working-bars">正在讀取資料…</div></article>
+        <div class="viz-grid">
+          <article class="viz-card"><h3>生產狀態分布</h3><p class="chart-subtitle">依生產履歷筆數統計</p><div id="production-status">正在讀取資料…</div></article>
+          
+          <article class="viz-card"><h3>製程標準工時</h3><p class="chart-subtitle">各製程設定值，單位：小時</p><div id="standard-bars">正在讀取資料…</div></article>
+          <article class="viz-card"><h3>各機型設備數</h3><p class="chart-subtitle">依機號所屬機型統計</p><div id="model-bars">正在讀取資料…</div></article>
+        </div>
+      </section>
+
+      <section class="card prod-kanban-section">
+        <div class="section-title-row">
+          <h2>生產進度看板</h2>
+        </div>
+
+        <p>狀態依資料庫顯示：未開始、備料中、已上線、暫停中、已完成、異常、已跳過。</p>
+
+        <div class="prod-kanban-container">
+          <div class="kanban-list" id="kanban-list"></div>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="section-title-row">
+          <h2>生產履歷詳情</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table production-detail-table" id="production-detail-table">
+            <thead><tr><th>ID</th><th>機號</th><th>製程</th><th>狀態</th><th>備料時間</th><th>上線時間</th><th>暫停時間</th><th>恢復時間</th><th>完成時間</th><th>實際工時（小時）</th><th>驗收時間</th><th>領料時間</th><th>異常時間</th><th>跳過</th><th>備註</th></tr></thead>
+            <tbody id="production-detail-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="assets/js/analytics.js?v=20261217-2"></script>
+  <script src="assets/js/management.js?v=20261104"></script><script src="assets/js/app.js?v=20260918-production"></script>
+</body>
+</html>
+
+
+
+
+
+
+

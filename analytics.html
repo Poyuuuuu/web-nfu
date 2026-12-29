@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>資料視覺化｜工廠管理</title><link rel="stylesheet" href="assets/css/style.css?v=20260917-4"><link rel="stylesheet" href="assets/css/analytics.css?v=20261217-2"></head>
+<body>
+<div class="page-shell">
+ <aside class="sidebar"><div class="brand"><div class="brand-mark">M</div><div><div class="brand-name">Machine</div><div class="brand-sub">管理中心</div></div></div><nav class="nav"><a class="nav-item" href="index.html">總覽</a><a class="nav-item active" href="analytics.html">資料視覺化</a><a class="nav-item" href="machine-connect.html">機連網</a><a class="nav-item" href="production-history.html">工具機設備生產履歷</a><a class="nav-item" href="precision-tracking.html">加工設備精度履歷雲端追蹤服務</a><a class="nav-item" href="process-optimization.html">加工製程優化</a>
+      </nav></aside>
+ <main class="main-panel analytics-main">
+  <header class="topbar"><div><div class="eyebrow">資料欄位 / 視覺化</div><h1>機台與製程資料圖表</h1><p class="muted">狀態分布、設備配置與補正值趨勢</p></div></header>
+  <section class="source-controls"><span>資料來源：XAMPP 資料庫</span><button id="reload-data" class="primary-btn">重新讀取</button><p id="source-status" role="status">正在載入資料…</p></section>
+  <div id="analytics-content" hidden>
+   <section class="viz-kpis" id="viz-kpis" aria-label="資料摘要"></section>
+   <section class="viz-section"><div class="viz-section-title"><div><span class="section-number">01</span><h2>機台狀態</h2></div><label for="status-machine">篩選機台 <select id="status-machine"><option value="">全部機台</option></select></label></div><p class="muted" id="status-note"></p>
+    <div class="status-filters"><label>檢視方式 <select id="status-mode"><option value="time">累計時間</option><option value="daily">單日</option><option value="rate">稼動率</option></select></label><span id="range-controls"><label>開始日期 <input type="date" id="status-from"></label><label>結束日期 <input type="date" id="status-to"></label><span>留白顯示全部日期</span></span><label id="single-day-control" hidden>日期 <input type="date" id="status-day"></label></div>
+    <article class="viz-card"><h3 id="interval-title">各機台狀態累計時間</h3><p class="chart-subtitle" id="interval-note"></p><div id="machine-bars"></div></article>
+   </section>
+   <section class="viz-section"><div class="viz-section-title"><div><span class="section-number">02</span><h2>生產履歷與設備配置</h2></div></div><article class="viz-card hours-card"><h3>各機號製程工時</h3><p class="chart-subtitle">長條顯示各機號的原始工時小計。計入工時排除已跳過、跳過值不明或工時無效的履歷。沒有可計入的數值時顯示「—」。展開機號可查看製程小計與明細。</p><div id="working-bars">正在讀取資料…</div></article><div class="viz-grid"><article class="viz-card"><h3>各機型設備數</h3><p class="chart-subtitle">依機號所屬機型統計</p><div id="model-bars"></div></article><article class="viz-card"><h3>生產狀態</h3><div id="production-status"></div></article><article class="viz-card"><h3>製程標準工時</h3><p class="chart-subtitle">小時</p><div id="standard-bars"></div></article></div></section>
+   <section class="viz-section"><div class="viz-section-title"><div><span class="section-number">03</span><h2>精度補正趨勢</h2></div><label for="precision-machine">機台／感測器 <select id="precision-machine"></select></label></div><p class="muted" id="precision-note"></p><div class="viz-grid" id="precision-charts"></div>
+    <details class="viz-card source-details"><summary>查看目前機台的補正原始數值</summary><div class="table-scroll"><table class="data-table"><thead id="precision-head"></thead><tbody id="precision-rows"></tbody></table></div></details>
+   </section>
+   <footer class="viz-footer">圖表只描述所選來源的歷史紀錄，不代表機台目前連線或精度是否合格。補正值的單位與允收標準未提供，因此不判定合格／不合格。</footer>
+  </div>
+ </main>
+</div><script src="assets/js/analytics.js?v=20261217-3"></script>
+</body></html>
+
+
+

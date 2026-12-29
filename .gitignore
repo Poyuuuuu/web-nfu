@@ -1,0 +1,15 @@
+/.chart-data-*/
+/.ppt-build/
+/output/
+/assets/data/
+*.png
+*.pptx
+*.pdf
+*.log
+*.bak*
+.env*
+*.pem
+*.key
+*.sql
+!/db/schema.sql
+/FUNCTION_AUDIT.md
