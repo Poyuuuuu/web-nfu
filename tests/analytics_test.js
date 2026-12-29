@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const viz=require('../assets/js/analytics.js');
+(async()=>{
+ const result=await (await fetch('http://localhost/web-nfu/api/dashboard.php')).json();
+ assert.equal(result.success,true);
+ assert.equal(result.source,'database');
+ const data=result.data;
+ assert.equal(viz.groupCount(data.cnc_status_logs,'status').reduce((sum,row)=>sum+row.value,0),data.cnc_status_logs.length);
+ assert.equal(viz.modelGroups(data).reduce((sum,row)=>sum+row.value,0),data.machines.length);
+ const expected=data.cnc_status_logs.reduce((sum,row)=>sum+(row.interval_minutes===null || Number(row.interval_minutes)<0 ? 0 : Number(row.interval_minutes)),0);
+ assert.equal(viz.intervalGroups(data.cnc_status_logs).groups.reduce((sum,row)=>sum+row.value,0),expected);
+ assert.equal(viz.number(null),null);
+ assert.equal(viz.number(''),null);
+ assert.equal(viz.number('0'),0);
+ assert.equal(viz.timestamp('2026-02-30 12:00:00'),null);
+ assert.deepEqual(viz.axisNames('B_C'),['XOB','ZOB','XOC','YOC']);
+ assert.equal(viz.escape('<script>'),'&lt;script&gt;');
+ console.log(`PASS: live database totals, ${data.cnc_status_logs.length} status records, ${data.cnc_compensation_records.length} precision records, ${data.production_records.length} production records.`);
+})().catch(error=>{console.error(error);process.exitCode=1;});

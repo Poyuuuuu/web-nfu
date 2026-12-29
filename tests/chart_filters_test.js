@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const v=require('../assets/js/analytics.js');
+const rows=[{cnc_num:'A',start_time:'2026-11-03 23:30:00',interval_minutes:120,status:'Running'},{cnc_num:'B',start_time:'2026-11-04 12:00:00',interval_minutes:60,status:'Hold'}];
+assert.equal(v.statusWindow(rows).length,2);
+assert.equal(v.statusWindow(rows,'2026-11-04','2026-11-04')[0].interval_minutes,90);
+assert.equal(v.statusWindow(rows,'2026-11-03','2026-11-03')[0].interval_minutes,30);
+assert.equal(v.statusWindow(rows,'2026-11-05','2026-11-05').length,0);
+assert.equal(v.statusColor('Alarm'),'#ff454f');
+assert.equal(v.statusColor('Hold'),'#ffd04d');
+assert.equal(v.statusColor('Offline'),'#8b95a5');
+const groups=v.productionGroups({machines:[{id:1,name:'A'},{id:2,name:'B'}],processes:[{id:1,name:'組裝'},{id:2,name:'組裝'}],production_records:[{id:1,machine_id:1,process_id:1,working_hours:2},{id:2,machine_id:2,process_id:2,working_hours:3},{id:3,machine_id:1,process_id:2,working_hours:4}]});
+assert.equal(groups.length,2);assert.equal(groups[0].rows.length,2);assert.equal(groups[1].rows[0].working_hours,3);assert.notEqual(groups[0].rows[0].process_label,groups[0].rows[1].process_label);
+console.log('PASS: date clipping, empty dates, status colors, machine separation and duplicate process labels');
